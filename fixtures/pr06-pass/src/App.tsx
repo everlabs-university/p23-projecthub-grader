@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { BrowserRouter, Link, NavLink, Route, Routes } from 'react-router-dom';
 
 import RequireAuth from './features/auth/RequireAuth';
@@ -8,8 +8,10 @@ import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import CreateProjectPage from './pages/CreateProjectPage';
 import LoginPage from './pages/LoginPage';
-import ProjectDetailsPage from './pages/ProjectDetailsPage';
 import ProjectsPage from './pages/ProjectsPage';
+
+const ProjectDetailsPage = lazy(() => import('./pages/ProjectDetailsPage'));
+const ProjectAnalyticsPage = lazy(() => import('./pages/ProjectAnalyticsPage'));
 
 function AppShell() {
   const { signOut, status, user } = useSession();
@@ -31,6 +33,9 @@ function AppShell() {
           <NavLink className="nav__link" to="/projects">
             Projects
           </NavLink>
+          <NavLink className="nav__link" to="/analytics">
+            Analytics
+          </NavLink>
           {status === 'anonymous' ? (
             <NavLink className="nav__link" to="/login">
               Sign in
@@ -51,7 +56,14 @@ function AppShell() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/projects/:projectId" element={<ProjectDetailsPage />} />
+          <Route
+            path="/projects/:projectId"
+            element={<Suspense fallback={<p role="status">Loading page…</p>}><ProjectDetailsPage /></Suspense>}
+          />
+          <Route
+            path="/analytics"
+            element={<Suspense fallback={<p role="status">Loading analytics…</p>}><ProjectAnalyticsPage /></Suspense>}
+          />
           <Route path="/login" element={<LoginPage />} />
           <Route element={<RequireAuth />}>
             <Route path="/projects/new" element={<CreateProjectPage />} />

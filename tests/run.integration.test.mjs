@@ -120,7 +120,7 @@ describe('node src/run.mjs', () => {
   });
 
   it(
-    'scores the cumulative known-good fixture 80/80 in all eight practicals and exits 0',
+    'scores the cumulative known-good fixture 80/80 in all nine practicals and exits 0',
     { timeout: RUN_TIMEOUT_MS },
     async () => {
       const version = await graderVersion();
@@ -401,7 +401,7 @@ describe('node src/run.mjs', () => {
       await copyStudentFixture(PASS_FIXTURE, studentCopy);
       const behavioursByLab = new Map(
         await Promise.all(
-          ['pr01', 'pr02', 'pr03', 'pr04', 'pr05', 'pr06', 'pr07', 'pr08'].map(async (labId) => [labId, await rubricBehaviours(labId)]),
+          ['pr01', 'pr02', 'pr03', 'pr04', 'pr05', 'pr06', 'pr07', 'pr08', 'pr09'].map(async (labId) => [labId, await rubricBehaviours(labId)]),
         ),
       );
       const result = await runGrader({ studentRoot: studentCopy, summaryFile, resultFile });
@@ -412,9 +412,9 @@ describe('node src/run.mjs', () => {
       assert.equal(report.graderVersion, version);
       assert.equal(report.sha, STUDENT_SHA);
       assert.ok(isIsoTimestamp(report.generatedAt));
-      assert.equal(report.totalPoints, 640);
-      assert.equal(report.totalMaxPoints, 640);
-      assert.equal(report.labs.length, 8);
+      assert.equal(report.totalPoints, 720);
+      assert.equal(report.totalMaxPoints, 720);
+      assert.equal(report.labs.length, 9);
 
       for (const lab of report.labs) {
         const behaviours = behavioursByLab.get(lab.id);
@@ -447,8 +447,8 @@ describe('node src/run.mjs', () => {
       assert.equal(report.sha, STUDENT_SHA);
       assert.ok(isIsoTimestamp(report.generatedAt));
       assert.equal(report.totalPoints, 40);
-      assert.equal(report.totalMaxPoints, 640);
-      assert.equal(report.labs.length, 8);
+      assert.equal(report.totalMaxPoints, 720);
+      assert.equal(report.labs.length, 9);
 
       const [lab] = report.labs;
       assert.equal(lab.id, 'pr01');

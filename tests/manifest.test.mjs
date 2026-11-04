@@ -97,6 +97,17 @@ const PR08_BEHAVIOURS = [
   'the workflow panel completes the draft review approval user flow',
 ];
 
+const PR09_BEHAVIOURS = [
+  'the production build emits the analytics route as a separate chunk',
+  'the analytics view summarizes total projects and statuses',
+  'the analytics filter matches project names case insensitively',
+  'the analytics filter matches project owners case insensitively',
+  'the analytics view reports when no projects match',
+  'the analytics route announces a pending projects request',
+  'the analytics route renders server data after loading',
+  'the analytics error state can retry the projects request',
+];
+
 async function writePublished(root, text) {
   await writeFile(join(root, 'published.json'), text, 'utf8');
 }
@@ -107,11 +118,11 @@ async function writeRubric(root, labId, text) {
 }
 
 describe('shipped grader manifest', () => {
-  it('loads the published PR08 manifest with all cumulative practicals', async () => {
+  it('loads the published PR09 manifest with all cumulative practicals', async () => {
     assert.deepStrictEqual(await loadPublished(GRADER_ROOT), {
       schemaVersion: 1,
-      graderVersion: '2026.11.23.1',
-      labs: ['pr01', 'pr02', 'pr03', 'pr04', 'pr05', 'pr06', 'pr07', 'pr08'],
+      graderVersion: '2026.12.01.1',
+      labs: ['pr01', 'pr02', 'pr03', 'pr04', 'pr05', 'pr06', 'pr07', 'pr08', 'pr09'],
     });
   });
 
@@ -236,6 +247,17 @@ describe('shipped grader manifest', () => {
     assert.equal(rubric.maxPoints, 80);
     assert.equal(rubric.passPoints, 48);
     assert.deepStrictEqual(rubric.tests.map((entry) => entry.fullName), PR08_BEHAVIOURS);
+    assert.deepStrictEqual(rubric.tests.map((entry) => entry.points), Array(8).fill(10));
+  });
+
+  it('loads the pr09 rubric as eight ten-point behaviours totalling 80 with a 48 pass mark', async () => {
+    const rubric = await loadRubric(GRADER_ROOT, 'pr09');
+
+    assert.equal(rubric.id, 'pr09');
+    assert.equal(rubric.title, 'Practical 9 — React performance');
+    assert.equal(rubric.maxPoints, 80);
+    assert.equal(rubric.passPoints, 48);
+    assert.deepStrictEqual(rubric.tests.map((entry) => entry.fullName), PR09_BEHAVIOURS);
     assert.deepStrictEqual(rubric.tests.map((entry) => entry.points), Array(8).fill(10));
   });
 

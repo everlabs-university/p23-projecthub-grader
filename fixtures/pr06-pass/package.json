@@ -1,7 +1,10 @@
 {
   "name": "projecthub-pr07-pass-fixture",
   "private": true,
-  "scripts": { "test": "vitest run --environment jsdom" },
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest run --environment jsdom"
+  },
   "devDependencies": {
     "@xstate/react": "6.1.0",
     "vitest": "5.0.0",

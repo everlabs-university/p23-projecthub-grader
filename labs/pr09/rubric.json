@@ -1,0 +1,16 @@
+{
+  "id": "pr09",
+  "title": "Practical 9 — React performance",
+  "maxPoints": 80,
+  "passPoints": 48,
+  "tests": [
+    { "fullName": "the production build emits the analytics route as a separate chunk", "points": 10 },
+    { "fullName": "the analytics view summarizes total projects and statuses", "points": 10 },
+    { "fullName": "the analytics filter matches project names case insensitively", "points": 10 },
+    { "fullName": "the analytics filter matches project owners case insensitively", "points": 10 },
+    { "fullName": "the analytics view reports when no projects match", "points": 10 },
+    { "fullName": "the analytics route announces a pending projects request", "points": 10 },
+    { "fullName": "the analytics route renders server data after loading", "points": 10 },
+    { "fullName": "the analytics error state can retry the projects request", "points": 10 }
+  ]
+}
