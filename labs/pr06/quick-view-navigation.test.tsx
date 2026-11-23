@@ -12,5 +12,5 @@ test('quick view links to the selected project route', async () => {
   fireEvent.click(screen.getByRole('link', { name: /open full project/i }));
 
   await waitFor(() => expect(window.location.pathname).toBe('/projects/lunar-library'));
-  expect(await screen.findByRole('heading', { name: /lunar library/i })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: /^lunar library$/i })).toBeInTheDocument();
 });

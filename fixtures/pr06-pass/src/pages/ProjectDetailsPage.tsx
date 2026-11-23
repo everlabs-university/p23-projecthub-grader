@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import { useProjects } from '../features/projects/query';
 import { useWorkspaceStore } from '../features/workspace/workspaceStore';
+import { ProjectWorkflowPanel } from '../features/project-workflow/ProjectWorkflowPanel';
 
 export default function ProjectDetailsPage() {
   const { projectId } = useParams<{ projectId: string }>();
@@ -69,6 +70,7 @@ export default function ProjectDetailsPage() {
           </div>
         </dl>
       </article>
+      <ProjectWorkflowPanel projectId={project.id} projectName={project.name} />
     </div>
   );
 }

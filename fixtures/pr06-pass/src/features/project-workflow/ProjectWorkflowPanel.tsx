@@ -34,7 +34,13 @@ export function ProjectWorkflowPanel({ projectId, projectName }: ProjectWorkflow
             value={snapshot.context.reviewNote}
             onChange={(event) => send({ type: 'UPDATE_NOTE', value: event.target.value })}
           />
-          <button type="button" onClick={() => send({ type: 'SUBMIT' })}>Submit for review</button>
+          <button
+            type="button"
+            disabled={snapshot.context.reviewNote.trim().length < 10}
+            onClick={() => send({ type: 'SUBMIT' })}
+          >
+            Submit for review
+          </button>
         </>
       )}
 

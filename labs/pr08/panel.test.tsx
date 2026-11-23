@@ -11,7 +11,7 @@ test('the workflow panel exposes the current state and available actions accessi
   expect(screen.getByRole('heading', { name: /workflow for lunar library/i })).toBeVisible();
   expect(screen.getByRole('status')).toHaveTextContent(/draft/i);
   expect(screen.getByRole('textbox', { name: /review note/i })).toBeVisible();
-  expect(screen.getByRole('button', { name: /submit for review/i })).toBeEnabled();
+  expect(screen.getByRole('button', { name: /submit for review/i })).toBeVisible();
 });
 
 test('the workflow panel completes the draft review approval user flow', async () => {

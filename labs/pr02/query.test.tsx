@@ -139,7 +139,7 @@ test('list-to-detail navigation reuses the cached projects', async () => {
   fireEvent.click(await screen.findByRole('link', { name: 'Lunar Library' }));
 
   expect(
-    await screen.findByRole('heading', { name: /lunar library/i }),
+    await screen.findByRole('heading', { name: /^lunar library$/i }),
   ).toBeInTheDocument();
   await waitFor(() => expect(fetchProjects).toHaveBeenCalledTimes(1));
 });
@@ -150,7 +150,7 @@ test('direct detail entry fetches and renders the matching project', async () =>
   visit('/projects/reef-monitor');
 
   expect(
-    await screen.findByRole('heading', { name: /reef monitor/i }),
+    await screen.findByRole('heading', { name: /^reef monitor$/i }),
   ).toBeInTheDocument();
 });
 
