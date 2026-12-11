@@ -115,11 +115,11 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <aside className="demo-credentials" aria-label="Demo credentials">
+        <section className="demo-credentials" aria-label="Demo credentials">
           <strong>Demo account</strong>
           <span>{DEMO_EMAIL}</span>
           <span>{DEMO_PASSWORD}</span>
-        </aside>
+        </section>
       </section>
     </div>
   );

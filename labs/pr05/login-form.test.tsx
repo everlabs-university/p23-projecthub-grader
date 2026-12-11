@@ -15,7 +15,8 @@ test('the login screen exposes an accessible form and the demo credentials', asy
   expect(password).toHaveAttribute('type', 'password');
   expect(screen.getByRole('button', { name: /^sign in$/i })).toHaveAttribute('type', 'submit');
 
-  const demoCredentials = screen.getByRole('complementary', { name: /demo credentials/i });
+  const demoCredentials = screen.queryByRole('region', { name: /demo credentials/i })
+    ?? screen.getByRole('complementary', { name: /demo credentials/i });
   expect(within(demoCredentials).getByText(DEMO_EMAIL)).toBeInTheDocument();
   expect(within(demoCredentials).getByText(DEMO_PASSWORD)).toBeInTheDocument();
 });
