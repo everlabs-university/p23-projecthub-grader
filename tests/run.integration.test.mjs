@@ -2,7 +2,7 @@ import { describe, it, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { cp, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { cp, mkdtemp, readFile, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -427,6 +427,23 @@ describe('node src/run.mjs', () => {
         assert.deepStrictEqual(lab.tests.map((entry) => entry.awarded), behaviours.map(() => 10));
       }
       assertTemporarySuiteRemoved(studentCopy);
+    },
+  );
+
+  it(
+    'does not award PR08 panel points when the tracked filename differs only by case',
+    { timeout: RUN_TIMEOUT_MS },
+    async () => {
+      const studentCopy = join(workspace, 'student');
+      await copyStudentFixture(PASS_FIXTURE, studentCopy);
+      const panelDir = join(studentCopy, 'src', 'features', 'project-workflow');
+      await rename(join(panelDir, 'ProjectWorkflowPanel.tsx'), join(panelDir, 'projectWorkflowPanel.tsx'));
+
+      await runGrader({ studentRoot: studentCopy, summaryFile, resultFile });
+      const report = await readResult(resultFile);
+      const panelChecks = report.labs.find((lab) => lab.id === 'pr08').tests.slice(-2);
+      assert.equal(panelChecks.length, 2);
+      assert.ok(panelChecks.every((check) => check.status !== 'passed'));
     },
   );
 

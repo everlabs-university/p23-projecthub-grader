@@ -1,3 +1,4 @@
+import { readdirSync } from 'node:fs';
 import '@testing-library/jest-dom/vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -5,7 +6,12 @@ import { expect, test } from 'vitest';
 
 import { ProjectWorkflowPanel } from '@student/features/project-workflow/ProjectWorkflowPanel';
 
+function expectCanonicalPanelFilename() {
+  expect(readdirSync('src/features/project-workflow')).toContain('ProjectWorkflowPanel.tsx');
+}
+
 test('the workflow panel exposes the current state and available actions accessibly', () => {
+  expectCanonicalPanelFilename();
   render(<ProjectWorkflowPanel projectId="lunar-library" projectName="Lunar Library" />);
 
   expect(screen.getByRole('heading', { name: /workflow for lunar library/i })).toBeVisible();
@@ -15,6 +21,7 @@ test('the workflow panel exposes the current state and available actions accessi
 });
 
 test('the workflow panel completes the draft review approval user flow', async () => {
+  expectCanonicalPanelFilename();
   const user = userEvent.setup();
   render(<ProjectWorkflowPanel projectId="lunar-library" projectName="Lunar Library" />);
 
